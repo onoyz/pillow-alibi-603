@@ -12,6 +12,9 @@ TEXT = (
 )
 LIMIT = 160
 SPOT = Path("/output/entry.txt")
+PILLOW_NOTE = "the pillow pleads not guilty"
+ALARM_NOTE = "the alarm clock shouted first"
+VERDICT = "acquit the pillow, blame 6:03"
 
 
 def check_text(text):
@@ -31,7 +34,7 @@ def send():
     SPOT.write_text(TEXT, encoding="utf-8")
     if SPOT.read_text(encoding="utf-8") != TEXT:
         raise OSError("text on disk differs from the source")
-    print(f"pillow alibi filed for the 6:03 alarm: {len(TEXT)} chars")
+    print(f"pillow alibi filed for the 6:03 alarm: {len(TEXT)} chars; {PILLOW_NOTE}; {ALARM_NOTE}; {VERDICT}")
 
 
 if __name__ == "__main__":
